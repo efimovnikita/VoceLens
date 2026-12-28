@@ -1,5 +1,9 @@
 # VoceLens 🎙️🔍
 
+[![Powered by Mistral AI](https://img.shields.io/badge/Powered%20by-Mistral%20OCR%20%26%20Voxtral%20TTS-fa520f.svg)](https://mistral.ai/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![.NET 10 MAUI](https://img.shields.io/badge/.NET%2010-MAUI-512bd4.svg)](https://dotnet.microsoft.com/apps/maui)
+
 **VoceLens** is an Android application built on **.NET MAUI (C# 13, .NET 10)**, engineered as an intelligent floating reading assistant (**Floating Button / System Alert Window**) that runs seamlessly on top of any third-party app (e-book readers, web browsers, Telegram, PDF/FB2/ePub documents).
 
 The app captures the screen, transmits it to **Mistral OCR** for high-precision text recognition, cleanses the transcript of graphic Markdown artifacts, intelligently segments text along sentence boundaries, synthesizes lifelike speech via **Mistral TTS (Voxtral)**, and streams audio in the background with continuous preloading of upcoming chunks.
@@ -54,8 +58,8 @@ The app captures the screen, transmits it to **Mistral OCR** for high-precision 
 - **Intelligent Chunking (`splitIntoChunks`)**:
   - Preserves grammatical sentence boundaries (`.`, `!`, `?`) and enforces character limits without cutting words in half.
 
-### 5. 🤖 Native Android TTS Fallback (Censorship & Failure Resilience)
-- **Zero Content Moderation**: Built-in protection for reading literature containing mature, romantic, or erotic scenes where cloud models (like Mistral) enforce content moderation refusals.
+### 5. 🤖 Native Android TTS Fallback (Offline & Content-Filter Resilience)
+- **Uninterrupted Reading**: Automatically falls back to Android's local TTS engine whenever a cloud request is unavailable or filtered by an API content policy.
 - **Graceful Failover**: If Mistral TTS rejects a text chunk or encounters an error, VoceLens seamlessly routes that chunk to Android's local Text-to-Speech synthesizer and auto-advances to subsequent chunks without interrupting reading.
 - **Customizable Fallback Settings**:
   - Master toggle (`Enable Android TTS Fallback`, enabled by default).
@@ -180,3 +184,11 @@ adb install -r bin/Debug/net10.0-android/com.companyname.vocelens-Signed.apk
    - Tap once to pause or resume.
    - Tap the mini red **Stop** button or double-tap the button to reset playback.
    - Long-press the button (550 ms) to completely exit the app and stop screen monitoring.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Nikita Efimov
